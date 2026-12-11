@@ -1,17 +1,19 @@
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 dependencies {
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
     testImplementation project(":common-test")
     testImplementation project(":customers-common")
     testImplementation project(":orders-common")
 
     testImplementation 'io.quarkus:quarkus-junit5'
 
-    testImplementation 'io.quarkus:quarkus-rest-client'
+    testImplementation 'io.quarkus:quarkus-resteasy-client'
     testImplementation 'io.quarkus:quarkus-resteasy-jackson'
+    testImplementation "org.hamcrest:hamcrest-junit:2.0.0.0"
 }
 
 test {

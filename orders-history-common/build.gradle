@@ -1,8 +1,13 @@
 plugins {
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 dependencies {
     api project(":common")
     api 'io.quarkus:quarkus-mongodb-panache'
+
+    testImplementation "org.hamcrest:hamcrest-junit:2.0.0.0"
+}
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }

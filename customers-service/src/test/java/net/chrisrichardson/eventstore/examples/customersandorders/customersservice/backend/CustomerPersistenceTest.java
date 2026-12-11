@@ -8,7 +8,7 @@ import io.quarkus.test.junit.TestProfile;
 import net.chrisrichardson.eventstore.examples.customersandorders.common.domain.Money;
 import org.junit.jupiter.api.Test;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 @QuarkusTest
 @TestProfile(EmbeddedDatabaseProfile.class)

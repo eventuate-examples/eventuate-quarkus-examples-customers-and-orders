@@ -10,7 +10,7 @@ import net.chrisrichardson.eventstore.examples.customersandorders.ordershistoryv
 import net.chrisrichardson.eventstore.examples.customersandorders.ordershistoryviewservice.backend.OrderViewRepository;
 import org.junit.jupiter.api.Test;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

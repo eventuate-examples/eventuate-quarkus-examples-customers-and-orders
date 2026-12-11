@@ -1,6 +1,6 @@
 package net.chrisrichardson.eventstore.examples.customersandorders.ordershistorycommon;
 
-import io.quarkus.mongodb.panache.MongoEntity;
+import io.quarkus.mongodb.panache.common.MongoEntity;
 import net.chrisrichardson.eventstore.examples.customersandorders.common.domain.Money;
 import org.bson.codecs.pojo.annotations.BsonId;
 

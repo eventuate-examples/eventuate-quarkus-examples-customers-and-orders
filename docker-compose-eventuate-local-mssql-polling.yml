@@ -1,6 +1,6 @@
 services:
   zookeeper:
-    image: eventuateio/eventuate-zookeeper:$EVENTUATE_COMMON_VERSION
+    image: eventuateio/eventuate-zookeeper:${EVENTUATE_COMMON_ZOOKEEPER_VERSION}
     ports:
       - 2181:2181
     environment:
@@ -24,7 +24,7 @@ services:
       KAFKA_HEAP_OPTS: -Xmx192m
 
   mssql:
-    image: eventuateio/eventuate-mssql:$EVENTUATE_COMMON_VERSION
+    image: eventuateio/eventuate-mssql:${EVENTUATE_COMMON_DATABASE_VERSION}
     ports:
       - 1433:1433
     environment:
@@ -40,7 +40,7 @@ services:
       - kafka
       - zookeeper
     environment:
-      SPRING_DATASOURCE_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate
+      SPRING_DATASOURCE_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate;encrypt=true;trustServerCertificate=true
       SPRING_DATASOURCE_USERNAME: sa
       SPRING_DATASOURCE_PASSWORD: Eventuate123!
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.microsoft.sqlserver.jdbc.SQLServerDriver
@@ -74,7 +74,7 @@ services:
       EVENTUATEDATABASE: mssql
       QUARKUS_DATASOURCE_USERNAME: sa
       QUARKUS_DATASOURCE_PASSWORD: Eventuate123!
-      QUARKUS_DATASOURCE_JDBC_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate;encrypt=true;trustServerCertificate=true
       EVENTUATELOCAL_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
 
   orders-history-view-service:
@@ -110,6 +110,6 @@ services:
       EVENTUATEDATABASE: mssql
       QUARKUS_DATASOURCE_USERNAME: sa
       QUARKUS_DATASOURCE_PASSWORD: Eventuate123!
-      QUARKUS_DATASOURCE_JDBC_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate;encrypt=true;trustServerCertificate=true
       EVENTUATELOCAL_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       CUSTOMER_API_MP_REST_URL: http://customers-service:8080

@@ -1,36 +1,26 @@
 package net.chrisrichardson.eventstore.examples.customersandorders.common.domain;
 
-import com.pholser.junit.quickcheck.Property;
-import com.pholser.junit.quickcheck.generator.InRange;
-import com.pholser.junit.quickcheck.runner.JUnitQuickcheck;
-import org.junit.runner.RunWith;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.constraints.IntRange;
 
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
-import static org.hamcrest.Matchers.lessThanOrEqualTo;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assume.assumeThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@RunWith(JUnitQuickcheck.class)
 public class MoneyPropertyTest {
 
   @Property
-  public void add(int x, @InRange(minInt = 0, maxInt = Integer.MAX_VALUE / 2) int y) {
-
-    assumeThat(x, greaterThanOrEqualTo(0));
-    assumeThat(x, lessThanOrEqualTo(Integer.MAX_VALUE / 2));
-
+  public void add(@ForAll @IntRange(min = 0, max = Integer.MAX_VALUE / 2) int x,
+                  @ForAll @IntRange(min = 0, max = Integer.MAX_VALUE / 2) int y) {
     assertEquals(new Money(x).add(new Money(y)), new Money(x + y));
   }
 
   @Property
-  public void isGreaterThanOrEqual(int x, int y) {
+  public void isGreaterThanOrEqual(@ForAll int x, @ForAll int y) {
     assertEquals(new Money(x).isGreaterThanOrEqual(new Money(y)), x >=  y);
   }
 
   @Property
-  public void equals(int x, int y) {
+  public void equals(@ForAll int x, @ForAll int y) {
     assertEquals(new Money(x).equals(new Money(y)), x ==  y);
   }
-
-
 }

@@ -9,8 +9,8 @@ import net.chrisrichardson.eventstore.examples.customersandorders.ordershistoryc
 import net.chrisrichardson.eventstore.examples.customersandorders.ordershistorycommon.OrderView;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
-import javax.ws.rs.WebApplicationException;
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.WebApplicationException;
+import jakarta.ws.rs.core.Response;
 
 @QuarkusTest
 public class CustomersAndOrdersE2ETest extends AbstractCustomerAndOrdersIntegrationTest {

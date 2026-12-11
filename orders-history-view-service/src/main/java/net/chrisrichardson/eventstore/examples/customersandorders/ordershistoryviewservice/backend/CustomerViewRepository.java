@@ -8,7 +8,7 @@ import net.chrisrichardson.eventstore.examples.customersandorders.common.domain.
 import net.chrisrichardson.eventstore.examples.customersandorders.common.order.OrderState;
 import net.chrisrichardson.eventstore.examples.customersandorders.ordershistorycommon.CustomerView;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 
 @Singleton

@@ -5,8 +5,8 @@ import net.chrisrichardson.eventstore.examples.customersandorders.common.order.O
 import net.chrisrichardson.eventstore.examples.customersandorders.ordershistorycommon.CustomerView;
 import net.chrisrichardson.eventstore.examples.customersandorders.ordershistorycommon.OrderView;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class OrderHistoryViewService {

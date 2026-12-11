@@ -1,5 +1,5 @@
 plugins {
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 dependencies {
@@ -7,7 +7,11 @@ dependencies {
     api project(":orders-history-common")
 
     api "io.reactivex:rxjava:1.1.5"
+    testImplementation "org.hamcrest:hamcrest-junit:2.0.0.0"
     api 'io.quarkus:quarkus-junit5'
 
     api 'io.eventuate.util:eventuate-util-test:0.1.0.RELEASE'
+}
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }

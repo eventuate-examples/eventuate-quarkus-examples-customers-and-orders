@@ -1,6 +1,6 @@
 package net.chrisrichardson.eventstore.examples.customersandorders.ordershistoryviewservice.backend;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class OrderHistoryViewBackendFactory {

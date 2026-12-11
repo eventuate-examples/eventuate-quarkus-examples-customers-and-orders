@@ -2,10 +2,12 @@ import org.apache.tools.ant.filters.ReplaceTokens
 
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 dependencies {
+    testImplementation "org.hamcrest:hamcrest-junit:2.0.0.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
     api project(":customers-common")
 
     api "io.eventuate.local.java:eventuate-client-java-quarkus"
@@ -25,13 +27,12 @@ dependencies {
 
     testImplementation "io.eventuate.common:eventuate-common-quarkus-jdbc-test-configuration:$eventuateCommonQuarkusVersion"
 
-    testImplementation 'com.pholser:junit-quickcheck-core:0.7'
-    testImplementation 'com.pholser:junit-quickcheck-generators:0.7'
-    testImplementation 'com.jayway.restassured:rest-assured:2.9.0'
+    testImplementation "net.jqwik:jqwik:1.10.2"
+    testImplementation "io.rest-assured:rest-assured"
 
     testImplementation "io.eventuate.local.java:eventuate-client-java-quarkus-jdbc"
     testImplementation 'io.quarkus:quarkus-junit5'
-    testImplementation 'org.mockito:mockito-all:1.10.19'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
 }
 
 test {

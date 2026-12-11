@@ -8,11 +8,11 @@ import net.chrisrichardson.eventstore.examples.customersandorders.common.order.O
 import net.chrisrichardson.eventstore.examples.customersandorders.common.order.OrderCreatedEvent;
 import net.chrisrichardson.eventstore.examples.customersandorders.common.order.OrderRejectedEvent;
 import net.chrisrichardson.eventstore.examples.customersandorders.common.order.OrderState;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class OrderTest {
 

@@ -4,11 +4,11 @@ import net.chrisrichardson.eventstore.examples.customersandorders.customerscommo
 import net.chrisrichardson.eventstore.examples.customersandorders.ordersservice.web.CustomerRestClientService;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
-import javax.ws.rs.WebApplicationException;
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
+import jakarta.ws.rs.WebApplicationException;
 
-import static javax.ws.rs.core.Response.Status.NOT_FOUND;
+import static jakarta.ws.rs.core.Response.Status.NOT_FOUND;
 
 @Singleton
 public class CustomerServiceProxy implements CustomerService {

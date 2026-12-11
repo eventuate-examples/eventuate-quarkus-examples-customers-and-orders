@@ -1,8 +1,5 @@
 package net.chrisrichardson.eventstore.examples.customersandorders.customersservice.backend;
 
-import com.pholser.junit.quickcheck.Property;
-import com.pholser.junit.quickcheck.generator.InRange;
-import com.pholser.junit.quickcheck.runner.JUnitQuickcheck;
 import io.eventuate.Aggregates;
 import io.eventuate.DefaultMissingApplyEventMethodStrategy;
 import io.eventuate.Event;
@@ -10,18 +7,19 @@ import net.chrisrichardson.eventstore.examples.customersandorders.common.custome
 import net.chrisrichardson.eventstore.examples.customersandorders.common.customer.CustomerCreditLimitExceededEvent;
 import net.chrisrichardson.eventstore.examples.customersandorders.common.customer.CustomerCreditReservedEvent;
 import net.chrisrichardson.eventstore.examples.customersandorders.common.domain.Money;
-import org.junit.runner.RunWith;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.constraints.IntRange;
 
 import java.util.List;
 
 import static java.util.Collections.singletonList;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@RunWith(JUnitQuickcheck.class)
 public class CustomerPropertyTest {
 
   @Property
-  public void reserveCredit(@InRange(minInt = 1) int orderTotal) {
+  public void reserveCredit(@ForAll @IntRange(min = 1) int orderTotal) {
     Customer customer = Aggregates.recreateAggregate(Customer.class,
             singletonList(new CustomerCreatedEvent(CustomerMother.name, CustomerMother.creditLimit)), DefaultMissingApplyEventMethodStrategy.INSTANCE);
 

@@ -1,6 +1,6 @@
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 apply plugin: 'docker-compose'
@@ -12,6 +12,7 @@ dockerCompose {
 }
 
 dependencies {
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
     api project(":orders-history-common")
     api project(":customers-common")
 
@@ -29,6 +30,7 @@ dependencies {
     api 'io.quarkus:quarkus-resteasy-jackson'
 
     testImplementation 'io.quarkus:quarkus-junit5'
+    testImplementation "org.hamcrest:hamcrest-junit:2.0.0.0"
 }
 
 test {

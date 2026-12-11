@@ -3,7 +3,7 @@ package net.chrisrichardson.eventstore.examples.customersandorders.customersserv
 import io.eventuate.sync.AggregateRepository;
 import io.eventuate.sync.EventuateAggregateStore;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class CustomerBackendFactory {

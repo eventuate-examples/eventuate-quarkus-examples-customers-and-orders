@@ -2,7 +2,7 @@ import org.apache.tools.ant.filters.ReplaceTokens
 
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 apply plugin: 'docker-compose'
@@ -10,7 +10,8 @@ apply plugin: 'docker-compose'
 dockerCompose.isRequiredBy(test)
 
 dockerCompose {
-    environment.put "EVENTUATE_COMMON_VERSION", eventuateCommonImageVersion
+    environment.put "EVENTUATE_COMMON_DATABASE_VERSION", eventuateCommonDatabaseImageVersion
+    environment.put "EVENTUATE_COMMON_ZOOKEEPER_VERSION", eventuateCommonZookeeperImageVersion
     environment.put "EVENTUATE_MESSAGING_KAFKA_IMAGE_VERSION", eventuateMessagingKafkaImageVersion
     environment.put "EVENTUATE_CDC_VERSION", eventuateCdcImageVersion
     environment.put "EVENTUATE_JAVA_BASE_IMAGE_VERSION", eventuateExamplesBaseImageVersion
@@ -28,6 +29,8 @@ dockerCompose {
 }
 
 dependencies {
+    testImplementation "org.hamcrest:hamcrest-junit:2.0.0.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
     api project(":orders-common")
 
     api "io.eventuate.local.java:eventuate-client-java-quarkus"
@@ -45,14 +48,14 @@ dependencies {
     api 'io.quarkus:quarkus-jdbc-mssql'
     api 'io.quarkus:quarkus-jdbc-postgresql'
 
-    api 'io.quarkus:quarkus-rest-client'
+    api 'io.quarkus:quarkus-resteasy-client'
     api 'io.quarkus:quarkus-resteasy-jackson'
 
     api project(":customers-common")
 
     testImplementation "io.eventuate.common:eventuate-common-quarkus-jdbc-test-configuration:$eventuateCommonQuarkusVersion"
 
-    testImplementation 'org.mockito:mockito-all:1.10.19'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
     testImplementation "io.eventuate.local.java:eventuate-client-java-quarkus-jdbc"
     testImplementation 'io.quarkus:quarkus-junit5'
 }
