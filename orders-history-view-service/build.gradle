@@ -12,7 +12,7 @@ dockerCompose {
 }
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     api project(":orders-history-common")
     api project(":customers-common")
 

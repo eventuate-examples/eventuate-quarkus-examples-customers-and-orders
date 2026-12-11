@@ -7,7 +7,7 @@ plugins {
 
 dependencies {
     testImplementation "org.hamcrest:hamcrest-junit:2.0.0.0"
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     api project(":customers-common")
 
     api "io.eventuate.local.java:eventuate-client-java-quarkus"

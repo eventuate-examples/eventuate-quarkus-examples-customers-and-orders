@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     testImplementation project(":common-test")
     testImplementation project(":customers-common")
     testImplementation project(":orders-common")
