@@ -21,7 +21,7 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: LC
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_HEAP_OPTS: -Xmx192m
+      KAFKA_HEAP_OPTS: -Xmx256m
 
   mysql:
     image: eventuateio/eventuate-mysql8:${EVENTUATE_COMMON_DATABASE_VERSION}
